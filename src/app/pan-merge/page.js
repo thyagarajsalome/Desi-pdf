@@ -1,31 +1,49 @@
+import Link from "next/link";
 import PanMerger from "@/components/PanMerger";
+import ToolSeoSection from "@/components/ToolSeoSection";
+import { buildMetadata } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "PAN/Aadhaar Front & Back Merger - A4 Print Maker | DesiPDF",
-  description: "Easily combine the front and back of your PAN Card, Aadhaar Card, or Voter ID onto a single A4 PDF for easy printing and KYC submission.",
-};
+export const metadata = buildMetadata({
+  title: "PAN Card Front & Back Merger - A4 Print PDF Maker",
+  description: "Combine front and back images of your PAN card side-by-side onto a single printable A4 PDF for bank KYC and verification. Free & private.",
+  path: "/pan-merge",
+  keywords: ["pan card merger","pan front and back pdf","pan card a4 print maker","id card kyc pdf"],
+});
 
-export default function PanMergePage() {
+export default function Page() {
   return (
-    <div className="pt-16 pb-24 text-center px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
-      
-      {/* Background Mesh */}
-      <div className="absolute inset-0 -z-10 h-full w-full bg-transparent bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px]">
-        <div className="absolute top-0 left-1/4 -z-10 w-[600px] h-[600px] bg-indigo-100/50 dark:bg-indigo-900/20 rounded-full blur-3xl opacity-50 -translate-y-1/3"></div>
-      </div>
-
+    <div className="pt-12 pb-24 px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
       <div className="max-w-3xl mx-auto mb-10 text-center">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-blue-600">ID Card</span> Print Maker
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-4"
+        >
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/tools" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            All Tools
+          </Link>
+          <span>/</span>
+          <Link href="/tools#id-cards" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Aadhaar & ID Cards
+          </Link>
+        </nav>
+
+        <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4 leading-tight">
+          PAN Card Front & Back Merger
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 font-medium">
-          Upload the Front and Back photos of your PAN or Aadhaar card. We'll perfectly center them on a single A4 PDF for easy printing and KYC.
+        <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+          Align the front and back photos of your PAN card cleanly onto a single printable A4 PDF for KYC.
         </p>
       </div>
 
-      <div className="max-w-4xl w-full mx-auto relative z-10">
+      <div className="max-w-5xl w-full mx-auto relative z-10">
         <PanMerger />
       </div>
+
+      <ToolSeoSection toolKey="pan-merge" />
     </div>
   );
 }

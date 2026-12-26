@@ -1,22 +1,49 @@
+import Link from "next/link";
 import ImageResizer from "@/components/ImageResizer";
+import ToolSeoSection from "@/components/ToolSeoSection";
+import { buildMetadata } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "Image Resizer | Resize Photos for SSC, UPSC, Bank Exams in Exact Pixels",
-  description: "Free tool to resize your passport photos and signatures to exact pixel dimensions (e.g. 132x170 px) required for Indian government, SSC, UPSC, and Bank exams.",
-};
+export const metadata = buildMetadata({
+  title: "Exact Pixel Image Resizer - SSC, UPSC & Bank Exam Sizes",
+  description: "Resize passport photos and signatures to exact pixel dimensions (132×170 px, 140×60 px, 350×350 px) for Indian government, SSC, UPSC & bank exams.",
+  path: "/image-resizer",
+  keywords: ["image resizer","resize photo in pixels","ssc photo 132x170","bank signature 140x60"],
+});
 
-export default function ImageResizerPage() {
+export default function Page() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-black pt-20 pb-16 px-4">
-      <div className="max-w-4xl mx-auto text-center mb-10">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
-          Exact Pixel <span className="text-amber-600 dark:text-amber-500">Image Resizer</span>
+    <div className="pt-12 pb-24 px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
+      <div className="max-w-3xl mx-auto mb-10 text-center">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-4"
+        >
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/tools" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            All Tools
+          </Link>
+          <span>/</span>
+          <Link href="/tools#images" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Image Tools
+          </Link>
+        </nav>
+
+        <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4 leading-tight">
+          Exact Pixel Image Resizer
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400">
-          Resize your photos and signatures to exact width and height in pixels for Sarkari forms and exams.
+        <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+          Resize photos and signatures to exact width and height in pixels for Sarkari forms and exams.
         </p>
       </div>
-      <ImageResizer />
+
+      <div className="max-w-5xl w-full mx-auto relative z-10">
+        <ImageResizer />
+      </div>
+
+      <ToolSeoSection toolKey="image-resizer" />
     </div>
   );
 }

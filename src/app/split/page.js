@@ -1,31 +1,49 @@
+import Link from "next/link";
 import PdfSplitter from "@/components/PdfSplitter";
+import ToolSeoSection from "@/components/ToolSeoSection";
+import { buildMetadata } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "Split PDF Pages - Extract PDF Online | DesiPDF",
-  description: "Split and extract specific pages from your PDF file. Visually select the pages you want to keep and generate a new PDF instantly. 100% Free and secure.",
-};
+export const metadata = buildMetadata({
+  title: "Split PDF Pages Online Free - Extract PDF Pages",
+  description: "Visually select and extract specific pages from large PDF documents into a new clean PDF. 100% free, lossless, and runs privately in your browser.",
+  path: "/split",
+  keywords: ["split pdf","extract pdf pages","separate pdf pages online","pdf splitter free"],
+});
 
-export default function SplitPdfPage() {
+export default function Page() {
   return (
-    <div className="pt-16 pb-24 text-center px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
-      
-      {/* Background Mesh */}
-      <div className="absolute inset-0 -z-10 h-full w-full bg-transparent bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px]">
-        <div className="absolute top-0 right-1/4 -z-10 w-[600px] h-[600px] bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl opacity-50 -translate-y-1/3"></div>
-      </div>
-
+    <div className="pt-12 pb-24 px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
       <div className="max-w-3xl mx-auto mb-10 text-center">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-indigo-600">Split</span> PDF
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-4"
+        >
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/tools" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            All Tools
+          </Link>
+          <span>/</span>
+          <Link href="/tools#pdf" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            PDF Tools
+          </Link>
+        </nav>
+
+        <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4 leading-tight">
+          Split PDF Pages
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 font-medium">
-          Upload your PDF, visually select the exact pages you want to keep, and instantly extract them into a new file.
+        <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+          Preview page thumbnails, select the exact pages you need, and export a clean new PDF locally.
         </p>
       </div>
 
       <div className="max-w-5xl w-full mx-auto relative z-10">
         <PdfSplitter />
       </div>
+
+      <ToolSeoSection toolKey="split" />
     </div>
   );
 }

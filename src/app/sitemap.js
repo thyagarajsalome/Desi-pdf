@@ -1,5 +1,7 @@
 import { supabase } from "@/lib/supabaseClient";
 
+const STATIC_LAST_MOD = new Date("2026-12-26T00:00:00.000Z");
+
 export default async function sitemap() {
   const baseUrl = "https://www.convertpdftojpg.in";
 
@@ -47,35 +49,40 @@ export default async function sitemap() {
       route === "/pdf-to-jpg" ||
       route === "/image-to-pdf" ||
       route === "/image-compressor" ||
-      route === "/image-resizer"
+      route === "/image-resizer" ||
+      route === "/ssc-photo-compressor" ||
+      route === "/aadhaar-unlock" ||
+      route === "/compress"
     ) {
       priority = 0.9;
-      changeFrequency = "daily";
+      changeFrequency = "weekly";
     } else if (
       route === "/about" ||
       route === "/privacy" ||
       route === "/terms" ||
       route === "/disclaimer"
     ) {
-      priority = 0.5;
+      priority = 0.4;
       changeFrequency = "monthly";
     }
 
     return {
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MOD,
       changeFrequency,
       priority,
     };
   });
 
-  const { data: seoPages } = await supabase.from('seo_pages').select('slug');
+  const { data: seoPages } = await supabase
+    .from("seo_pages")
+    .select("slug, created_at");
 
   const dynamicMap = (seoPages || []).map((page) => ({
     url: `${baseUrl}/tool/${page.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.85,
+    lastModified: page.created_at ? new Date(page.created_at) : STATIC_LAST_MOD,
+    changeFrequency: "monthly",
+    priority: 0.8,
   }));
 
   return [...staticMap, ...dynamicMap];

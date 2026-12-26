@@ -9,7 +9,7 @@ import {
 export const revalidate = 86400;
 
 export const metadata = {
-  title: "All PDF, Image & Sarkari Exam Tools Directory | DesiPDF",
+  title: "All PDF, Image & Sarkari Exam Tools Directory",
   description:
     "Browse 125+ free browser-based PDF, image, Aadhaar, PAN, passport photo, signature, and Sarkari exam form tools for SSC, UPSC, IBPS, NEET, and Railway portals.",
   alternates: {

@@ -76,10 +76,17 @@ export default function Footer() {
           <p className="text-gray-400 text-sm">
             &copy; {new Date().getFullYear()} convertpdftojpg.in. All rights reserved.
           </p>
-          <div className="flex gap-4 text-gray-400">
-            <a href="#" className="hover:text-gray-900 dark:hover:text-white transition"><i className="fa-brands fa-twitter text-xl"></i></a>
-            <a href="#" className="hover:text-gray-900 dark:hover:text-white transition"><i className="fa-brands fa-facebook text-xl"></i></a>
-            <a href="#" className="hover:text-gray-900 dark:hover:text-white transition"><i className="fa-brands fa-instagram text-xl"></i></a>
+          <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+            <span className="inline-flex items-center gap-1.5">
+              <i className="fa-solid fa-shield-halved text-emerald-500"></i>
+              100% Client-Side Privacy
+            </span>
+            <Link href="/tools" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+              HTML Directory
+            </Link>
+            <Link href="/about" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+              About DesiPDF
+            </Link>
           </div>
         </div>
       </div>

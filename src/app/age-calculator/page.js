@@ -1,20 +1,49 @@
+import Link from "next/link";
 import AgeCalculator from "@/components/AgeCalculator";
+import ToolSeoSection from "@/components/ToolSeoSection";
+import { buildMetadata } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "Age Calculator for Government Exams | Check Eligibility — DesiPDF",
-  description:
-    "Calculate your exact age and instantly check eligibility for SSC, UPSC, IBPS, Railway, NEET, JEE, NDA and all major Indian government exams. Free tool.",
-};
+export const metadata = buildMetadata({
+  title: "Age Calculator for Govt Exams - Check SSC, UPSC & IBPS Eligibility",
+  description: "Calculate your exact age in years, months, and days against official notification cutoff dates for SSC, UPSC, IBPS, Railway, NDA & NEET exams.",
+  path: "/age-calculator",
+  keywords: ["age calculator for govt exams","ssc age calculator","upsc age limit calculator","exact age cutoff calculator"],
+});
 
-export default function AgeCalculatorPage() {
+export default function Page() {
   return (
-    <div className="pt-16 pb-24 relative flex-grow flex flex-col items-center">
-      <div className="absolute inset-0 -z-10 h-[60vh] w-full bg-transparent bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px]">
-        <div className="absolute top-0 right-1/4 -z-10 w-[600px] h-[600px] bg-indigo-100/50 dark:bg-indigo-900/20 rounded-full blur-3xl opacity-50 -translate-y-1/3"></div>
+    <div className="pt-12 pb-24 px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
+      <div className="max-w-3xl mx-auto mb-10 text-center">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-4"
+        >
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/tools" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            All Tools
+          </Link>
+          <span>/</span>
+          <Link href="/tools#exams" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Exam Photo & Signature
+          </Link>
+        </nav>
+
+        <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4 leading-tight">
+          Exam Age Calculator
+        </h1>
+        <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+          Calculate your exact age in years, months, and days against any official recruitment cutoff date.
+        </p>
       </div>
-      <div className="max-w-5xl w-full mx-auto px-4 relative z-10">
+
+      <div className="max-w-5xl w-full mx-auto relative z-10">
         <AgeCalculator />
       </div>
+
+      <ToolSeoSection toolKey="age-calculator" />
     </div>
   );
 }

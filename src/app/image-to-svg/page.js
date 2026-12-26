@@ -1,11 +1,11 @@
 import ImageToSvg from "@/components/ImageToSvg";
+import { buildMetadata } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "Free Image to SVG Converter Online | Convert PNG, JPG to Vector SVG",
-  description: "Convert any image (PNG, JPG, WEBP) to scalable vector graphics (SVG) online for free. Trace logos, signatures, drawings, and CAD shapes with smooth Bézier curves. 100% private & client-side.",
-  alternates: {
-    canonical: "https://www.convertpdftojpg.in/image-to-svg",
-  },
+export const metadata = buildMetadata({
+  title: "Free Image to SVG Converter Online - PNG, JPG to Vector",
+  description:
+    "Convert any image (PNG, JPG, WEBP) to scalable vector graphics (SVG) online for free. Trace logos, signatures, drawings, and CAD shapes with smooth Bézier curves. 100% private & client-side.",
+  path: "/image-to-svg",
   keywords: [
     "image to svg converter",
     "convert png to svg",
@@ -16,34 +16,37 @@ export const metadata = {
     "signature to svg converter",
     "cad vector maker online",
     "raster to vector free",
-    "vectorizer online free"
+    "vectorizer online free",
   ],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-};
+});
 
 export default function ImageToSvgPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "DesiPDF Image to Vector (SVG) Converter",
-    "operatingSystem": "All (Web Browser)",
-    "applicationCategory": "DesignApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "description": "Convert raster images (PNG, JPG, WEBP) into mathematical vector SVG curves. Adjust threshold, smoothing, and color layers with instant SVG download."
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: "DesiPDF Image to Vector (SVG) Converter",
+        url: "https://www.convertpdftojpg.in/image-to-svg",
+        operatingSystem: "All (Web Browser)",
+        applicationCategory: "DesignApplication",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+        },
+        description:
+          "Convert raster images (PNG, JPG, WEBP) into mathematical vector SVG curves. Adjust threshold, smoothing, and color layers with instant SVG download.",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.convertpdftojpg.in/" },
+          { "@type": "ListItem", position: 2, name: "All Tools", item: "https://www.convertpdftojpg.in/tools" },
+          { "@type": "ListItem", position: 3, name: "Image to Vector (SVG)", item: "https://www.convertpdftojpg.in/image-to-svg" },
+        ],
+      },
+    ],
   };
 
   return (

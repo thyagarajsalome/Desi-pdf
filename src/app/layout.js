@@ -14,12 +14,28 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata = {
   metadataBase: new URL("https://www.convertpdftojpg.in"),
   title: {
-    default: "DesiPDF - Clean & Free PDF & Image Tools",
+    default: "Convert PDF to JPG Online Free - PDF, Image & Exam Tools | DesiPDF",
     template: "%s | DesiPDF",
   },
-  description: "Convert, compress, and merge PDF files and resize images with absolute privacy. 100% browser-based tools.",
+  description:
+    "Convert PDF to JPG, compress PDFs, resize SSC/UPSC/IBPS exam photos to 20KB-50KB, and unlock e-Aadhaar PDFs securely in your browser. 100% free & private.",
   alternates: {
     canonical: "./",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://www.convertpdftojpg.in",
+    siteName: "DesiPDF",
+    title: "Convert PDF to JPG Online Free - PDF, Image & Exam Tools | DesiPDF",
+    description:
+      "Free, privacy-first browser tools for PDF to JPG conversion, PDF compression, SSC/UPSC/IBPS photo resizing, and Aadhaar/PAN utilities.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Convert PDF to JPG Online Free - PDF, Image & Exam Tools | DesiPDF",
+    description:
+      "100% browser-based PDF, image, and Indian exam form tools. Zero server uploads.",
   },
   verification: {
     google: "eIGuoLHf4b-3BLZA7nzDjmk39z12c7ICZQcmt4RVkYU",
@@ -67,6 +83,31 @@ export default function RootLayout({ children }) {
         }} />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-gray-50 dark:bg-[#09090b] text-gray-900 dark:text-gray-100 transition-colors duration-300">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://www.convertpdftojpg.in/#website",
+                  url: "https://www.convertpdftojpg.in",
+                  name: "DesiPDF",
+                  description:
+                    "Free client-side PDF, image, and Indian government exam form tools.",
+                },
+                {
+                  "@type": "Organization",
+                  "@id": "https://www.convertpdftojpg.in/#organization",
+                  name: "DesiPDF",
+                  url: "https://www.convertpdftojpg.in",
+                  logo: "https://www.convertpdftojpg.in/icon.svg",
+                },
+              ],
+            }),
+          }}
+        />
         <ThemeProvider>
           <AuthProvider>
             <Navbar />

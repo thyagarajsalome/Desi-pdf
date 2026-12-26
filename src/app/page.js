@@ -2,8 +2,22 @@ import Link from "next/link";
 import HomeToolExplorer from "@/components/HomeToolExplorer";
 
 export const metadata = {
+  title: {
+    absolute: "Convert PDF to JPG Online Free - PDF, Image & Exam Tools | DesiPDF",
+  },
+  description:
+    "Convert PDF to JPG, compress PDFs under 200KB/1MB, resize SSC/UPSC/IBPS exam photos to 20KB-50KB, unlock e-Aadhaar PDFs, and make railway slips. 100% private browser tools.",
   alternates: {
     canonical: "https://www.convertpdftojpg.in",
+  },
+  openGraph: {
+    title: "Convert PDF to JPG Online Free - PDF, Image & Exam Tools | DesiPDF",
+    description:
+      "125+ free browser-based PDF, image, Aadhaar, PAN, and Indian government exam tools. Zero cloud uploads.",
+    url: "https://www.convertpdftojpg.in",
+    siteName: "DesiPDF",
+    type: "website",
+    locale: "en_IN",
   },
 };
 
@@ -43,8 +57,43 @@ export default function Home() {
     { label: "फोटो पर नाम-तारीख लिखें", url: "/tool/photo-par-naam-aur-tarikh-kaise-dale" },
   ];
 
+  const homeFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is it safe to upload my Aadhaar or PAN card?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes, absolutely. Our tools process documents locally in your web browser. Your PDF files, Aadhaar passwords, and ID photos are never uploaded to our servers.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I compress my photo for SSC and UPSC exams?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Use our SSC Photo Resizer tool to crop your photo to 3.5cm x 4.5cm and compress it to the exact 20KB to 50KB range required by SSC, IBPS, and UPSC portals.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I remove the password from my e-Aadhaar?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Enter the e-Aadhaar password (first 4 letters of your name in capitals + birth year) inside our client-side Aadhaar Unlocker to download a permanently unlocked PDF.",
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
+      />
       {/* Background Mesh */}
       <div className="absolute inset-0 -z-10 h-[60vh] w-full bg-transparent bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px]">
         <div className="absolute top-0 left-1/2 -z-10 w-[800px] h-[400px] bg-gradient-to-r from-blue-100/50 via-indigo-50/50 to-purple-100/50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 rounded-full blur-3xl opacity-50 -translate-x-1/2"></div>

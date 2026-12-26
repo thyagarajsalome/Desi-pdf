@@ -1,31 +1,49 @@
+import Link from "next/link";
 import VoterIdPdf from "@/components/VoterIdPdf";
+import ToolSeoSection from "@/components/ToolSeoSection";
+import { buildMetadata } from "@/lib/seoConfig";
 
-export const metadata = {
-  title: "Convert Voter ID to 100KB PDF Online | DesiPDF",
-  description: "Instantly convert your Voter ID photo into a single-page PDF guaranteed to be under the strict 100KB government portal limit.",
-};
+export const metadata = buildMetadata({
+  title: "Voter ID to 100KB PDF Converter Online Free",
+  description: "Convert Voter ID (EPIC card), Driving License, or Ration Card photos into a clean single-page A4 PDF guaranteed under 100KB for portal uploads.",
+  path: "/voter-id-pdf",
+  keywords: ["voter id to 100kb pdf","epic card pdf converter","id proof under 100kb","ration card pdf"],
+});
 
-export default function VoterIdPdfPage() {
+export default function Page() {
   return (
-    <div className="pt-16 pb-24 text-center px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
-      
-      {/* Background Mesh */}
-      <div className="absolute inset-0 -z-10 h-full w-full bg-transparent bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px]">
-        <div className="absolute top-0 right-1/4 -z-10 w-[600px] h-[600px] bg-indigo-100/50 dark:bg-indigo-900/20 rounded-full blur-3xl opacity-50 -translate-y-1/3"></div>
-      </div>
-
+    <div className="pt-12 pb-24 px-4 relative flex-grow flex flex-col items-center min-h-[80vh]">
       <div className="max-w-3xl mx-auto mb-10 text-center">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-blue-600">Voter ID</span> 100KB PDF
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center justify-center gap-1.5 text-xs font-medium text-gray-500 dark:text-gray-400 mb-4"
+        >
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/tools" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            All Tools
+          </Link>
+          <span>/</span>
+          <Link href="/tools#id-cards" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+            Aadhaar & ID Cards
+          </Link>
+        </nav>
+
+        <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4 leading-tight">
+          Voter ID to 100KB PDF
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 font-medium">
-          Upload a photo of your Voter ID or Govt document. We will convert it to an A4 PDF and guarantee it stays perfectly under the 100KB upload limit.
+        <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 font-medium">
+          Convert your Voter ID or government proof into a readable A4 PDF sized safely under 100KB.
         </p>
       </div>
 
-      <div className="max-w-4xl w-full mx-auto relative z-10">
+      <div className="max-w-5xl w-full mx-auto relative z-10">
         <VoterIdPdf />
       </div>
+
+      <ToolSeoSection toolKey="voter-id-pdf" />
     </div>
   );
 }
