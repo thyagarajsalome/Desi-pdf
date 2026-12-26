@@ -2,290 +2,294 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import {
+  Search,
+  X,
+  ArrowUpRight,
+  GraduationCap,
+  IdCard,
+  FileText,
+  Image as ImageIcon,
+  Crop,
+  Camera,
+  Fingerprint,
+  Calculator,
+  LockOpen,
+  CreditCard,
+  Archive,
+  Layers,
+  Minimize2,
+  Scissors,
+  FileImage,
+  Expand,
+  Wand2,
+  PenTool,
+  RefreshCw,
+  Spline,
+  TrainFront,
+  FileSpreadsheet,
+  LayoutGrid,
+} from "lucide-react";
+
+const QUICK_ACTIONS = [
+  { label: "PDF to JPG", route: "/pdf-to-jpg", icon: FileImage },
+  { label: "SSC Photo Resizer", route: "/ssc-photo-compressor", icon: Crop },
+  { label: "Aadhaar Unlocker", route: "/aadhaar-unlock", icon: LockOpen },
+  { label: "Compress PDF", route: "/compress", icon: Minimize2 },
+  { label: "Image Compressor", route: "/image-compressor", icon: ImageIcon },
+  { label: "Railway Slip", route: "/railway-reservation-form", icon: TrainFront },
+];
 
 const CATEGORIES = [
   {
     id: "govt",
-    title: "Govt Exams & Forms 🇮🇳",
+    title: "Govt Exams & Forms",
     shortTitle: "Govt Exams",
-    icon: "fa-graduation-cap",
-    color: "emerald",
-    badge: "Popular",
+    icon: GraduationCap,
     description:
-      "Dedicated resizing, photo strip, and bio-data tools for SSC, UPSC, Railway, and State Exam portals.",
+      "Photo resizers, signature tools, name/date strips, and bio-data makers built for SSC, UPSC, IBPS, and Railway portals.",
     tools: [
-      {
-        id: "biodata-maker",
-        title: "Sarkari Bio-Data Maker",
-        desc: "1-Page Job & Matrimonial PDF in 60s",
-        icon: "fa-file-lines",
-        route: "/biodata-maker",
-        badge: "New",
-        featured: true,
-        keywords: ["resume", "cv", "job", "marriage", "shaadi", "sarkari", "biodata", "biodata format", "pdf maker"],
-      },
-      {
-        id: "railway-form",
-        title: "Railway Reservation Slip",
-        desc: "Official PRS Counter Ticket Form A4 PDF",
-        icon: "fa-train",
-        route: "/railway-reservation-form",
-        badge: "IRCTC / PRS",
-        featured: true,
-        keywords: ["railway", "train", "reservation", "cancellation", "prs", "counter", "tatkal", "ticket", "form", "irctc"],
-      },
       {
         id: "ssc-photo",
         title: "SSC & IBPS Photo Resizer",
-        desc: "Exact 132x170 px & 20-50KB photo & sign",
-        icon: "fa-crop",
+        desc: "Crop & compress to 20–50KB photo and 10–20KB sign",
+        icon: Crop,
         route: "/ssc-photo-compressor",
-        badge: "20-50 KB",
-        featured: true,
+        tag: "Popular",
         keywords: ["ssc", "ibps", "cgl", "chsl", "gd", "mts", "photo", "signature", "compress", "resize"],
       },
       {
         id: "passport-maker",
-        title: "SSC / NEET Photo Maker",
-        desc: "Add Candidate Name & Date strip",
-        icon: "fa-camera-retro",
+        title: "Passport & Exam Photo Maker",
+        desc: "Add Name & Date strip or build 4×6 lab sheets",
+        icon: Camera,
         route: "/passport-maker",
-        badge: "Name + Date",
-        featured: false,
         keywords: ["neet", "ssc", "date", "name", "postcard", "upsc", "passport", "photo with date"],
       },
       {
-        id: "id-card-merger",
-        title: "Aadhaar / PAN Merger",
-        desc: "Front & Back combined on single A4 PDF",
-        icon: "fa-id-card",
-        route: "/id-card-merger",
-        badge: "Print Ready",
-        featured: true,
-        keywords: ["aadhaar", "pan", "both sides", "front back", "a4", "print", "id merge"],
+        id: "biodata-maker",
+        title: "Sarkari Bio-Data Maker",
+        desc: "1-page job & matrimonial A4 PDF with photo",
+        icon: FileSpreadsheet,
+        route: "/biodata-maker",
+        keywords: ["resume", "cv", "job", "marriage", "shaadi", "sarkari", "biodata", "pdf maker"],
+      },
+      {
+        id: "railway-form",
+        title: "Railway Reservation Slip",
+        desc: "Pre-filled PRS counter reservation & cancellation PDF",
+        icon: TrainFront,
+        route: "/railway-reservation-form",
+        tag: "Popular",
+        keywords: ["railway", "train", "reservation", "cancellation", "prs", "counter", "tatkal", "ticket", "irctc"],
       },
       {
         id: "thumb-impression",
-        title: "Thumb Impression Tool",
-        desc: "Enhance left thumb scan to 10-20KB",
-        icon: "fa-fingerprint",
+        title: "Thumb Impression Optimizer",
+        desc: "Enhance LTI scan ink & shrink to 10–50KB",
+        icon: Fingerprint,
         route: "/thumb-impression",
-        badge: "10-20 KB",
-        featured: false,
-        keywords: ["thumb", "impression", "biometric", "angutha", "left thumb"],
+        keywords: ["thumb", "impression", "biometric", "angutha", "left thumb", "lti"],
       },
       {
         id: "age-calculator",
         title: "Exam Age Calculator",
-        desc: "Check SSC, UPSC, IBPS age eligibility",
-        icon: "fa-calculator",
+        desc: "Exact cutoff eligibility check for SSC, UPSC & IBPS",
+        icon: Calculator,
         route: "/age-calculator",
-        badge: "Cutoff",
-        featured: false,
         keywords: ["age", "calculator", "eligibility", "ssc", "upsc", "dob", "birth date"],
       },
     ],
   },
   {
     id: "id-utils",
-    title: "Official ID Utilities",
-    shortTitle: "ID Utilities",
-    icon: "fa-id-badge",
-    color: "indigo",
+    title: "Aadhaar, PAN & ID Cards",
+    shortTitle: "ID Cards",
+    icon: IdCard,
     description:
-      "Fast, client-side tools for government ID cards, bank statements, and certificates.",
+      "Unlock password-protected identity PDFs and combine front & back card scans on a single A4 sheet.",
     tools: [
       {
         id: "aadhaar-unlock",
         title: "Aadhaar Password Remover",
-        desc: "Permanently unlock e-Aadhaar PDF",
-        icon: "fa-unlock-keyhole",
+        desc: "Permanently unlock e-Aadhaar PDF locally in browser",
+        icon: LockOpen,
         route: "/aadhaar-unlock",
-        badge: "100% Private",
-        featured: true,
+        tag: "Popular",
         keywords: ["aadhaar", "password", "unlock", "remove", "eaadhaar", "bank statement", "uidai"],
       },
       {
+        id: "id-card-merger",
+        title: "Aadhaar / PAN Card Merger",
+        desc: "Align front & back scans onto one printable A4 PDF",
+        icon: IdCard,
+        route: "/id-card-merger",
+        keywords: ["aadhaar", "pan", "both sides", "front back", "a4", "print", "id merge"],
+      },
+      {
         id: "pan-merge",
-        title: "PAN Card Dono Side",
-        desc: "Merge both sides on single page",
-        icon: "fa-address-card",
+        title: "PAN Card Print Maker",
+        desc: "Side-by-side PAN front & back KYC layout",
+        icon: CreditCard,
         route: "/pan-merge",
-        badge: "Fast",
-        featured: false,
         keywords: ["pan", "card", "merge", "front", "back", "nsdl", "uti", "pan print"],
       },
       {
         id: "voter-id",
-        title: "Voter ID Format",
-        desc: "Convert EPIC card to 100KB PDF",
-        icon: "fa-box-archive",
+        title: "Voter ID to 100KB PDF",
+        desc: "Convert EPIC card, DL, or ration card under 100KB",
+        icon: Archive,
         route: "/voter-id-pdf",
-        badge: "100 KB",
-        featured: false,
-        keywords: ["voter", "epic", "election", "eci", "voter card"],
+        keywords: ["voter", "epic", "election", "eci", "voter card", "driving license"],
       },
     ],
   },
   {
     id: "pdf",
-    title: "PDF Tools",
+    title: "PDF Utilities",
     shortTitle: "PDF Tools",
-    icon: "fa-file-pdf",
-    color: "blue",
+    icon: FileText,
     description:
-      "Essential PDF utilities that run completely in your browser without server uploads.",
+      "Convert, compress, merge, and split PDFs with zero uploads and no watermarks.",
     tools: [
       {
-        id: "merge",
-        title: "Merge PDF",
-        desc: "Combine multiple files in custom order",
-        icon: "fa-object-group",
-        route: "/merge",
-        badge: "Multi-file",
-        featured: false,
-        keywords: ["merge", "combine", "join", "pdf", "multiple pdf"],
+        id: "pdf-to-jpg",
+        title: "PDF to JPG Converter",
+        desc: "Extract high-DPI JPG, PNG, or WebP pages & ZIP",
+        icon: FileImage,
+        route: "/pdf-to-jpg",
+        tag: "Popular",
+        keywords: ["pdf to jpg", "extract", "images", "convert", "jpeg", "png"],
       },
       {
         id: "compress",
         title: "Compress PDF",
-        desc: "Reduce file size below 100KB / 200KB",
-        icon: "fa-minimize",
+        desc: "Shrink PDFs under 200KB, 500KB, or 1MB cleanly",
+        icon: Minimize2,
         route: "/compress",
-        badge: "Low KB",
-        featured: false,
         keywords: ["compress", "reduce", "size", "shrink", "pdf compress"],
       },
       {
-        id: "pdf-to-jpg",
-        title: "PDF to JPG",
-        desc: "Extract high quality images from PDF",
-        icon: "fa-image",
-        route: "/pdf-to-jpg",
-        featured: false,
-        keywords: ["pdf to jpg", "extract", "images", "convert", "jpeg"],
+        id: "merge",
+        title: "Merge PDF",
+        desc: "Combine multiple PDF files in custom sequence",
+        icon: Layers,
+        route: "/merge",
+        keywords: ["merge", "combine", "join", "pdf", "multiple pdf"],
       },
       {
         id: "split",
         title: "Split PDF",
-        desc: "Extract specific pages or page ranges",
-        icon: "fa-scissors",
+        desc: "Visually pick and extract exact PDF pages",
+        icon: Scissors,
         route: "/split",
-        featured: false,
         keywords: ["split", "extract", "pages", "separate", "cut pdf"],
+      },
+      {
+        id: "image-to-pdf",
+        title: "Image to PDF",
+        desc: "Pack JPG, PNG, or WebP photos into an A4 PDF",
+        icon: FileText,
+        route: "/image-to-pdf",
+        keywords: ["image to pdf", "jpg to pdf", "png to pdf", "photo to pdf"],
       },
     ],
   },
   {
     id: "image",
-    title: "Image Tools",
+    title: "Image & Vector Tools",
     shortTitle: "Image Tools",
-    icon: "fa-wand-magic-sparkles",
-    color: "amber",
+    icon: ImageIcon,
     description:
-      "Compress, resize, remove background, and convert photos without quality loss.",
+      "Resize pixels, hit exact KB targets, remove backgrounds offline, and convert formats.",
     tools: [
-      {
-        id: "image-to-pdf",
-        title: "Image to PDF",
-        desc: "Convert JPG/PNG photos to clean PDF",
-        icon: "fa-file-image",
-        route: "/image-to-pdf",
-        badge: "A4 / Multi",
-        featured: false,
-        keywords: ["image to pdf", "jpg to pdf", "png to pdf", "photo to pdf"],
-      },
       {
         id: "image-compressor",
         title: "Image Compressor",
-        desc: "Target exact KB size (20KB, 50KB, 100KB)",
-        icon: "fa-compress",
+        desc: "Compress photos to exact 10KB, 20KB, 50KB or 100KB",
+        icon: Minimize2,
         route: "/image-compressor",
-        badge: "Exact KB",
-        featured: false,
         keywords: ["compress image", "kb", "resize size", "image size", "reduce mb to kb"],
       },
       {
         id: "image-resizer",
-        title: "Exact Image Resizer",
-        desc: "Resize exact px/cm with aspect lock",
-        icon: "fa-expand",
+        title: "Exact Pixel Image Resizer",
+        desc: "Set exact width & height in pixels with ratio lock",
+        icon: Expand,
         route: "/image-resizer",
-        badge: "Pixels / CM",
-        featured: false,
         keywords: ["resize", "dimensions", "pixels", "cm", "aspect ratio"],
       },
       {
         id: "background-remover",
-        title: "Background Remover",
-        desc: "AI background removal locally on device",
-        icon: "fa-wand-magic-sparkles",
+        title: "AI Background Remover",
+        desc: "Transparent PNG or white passport BG on-device",
+        icon: Wand2,
         route: "/background-remover",
-        badge: "AI Powered",
-        featured: false,
         keywords: ["background", "remove", "transparent", "white bg", "passport bg"],
       },
       {
         id: "signature-maker",
         title: "Signature Maker",
-        desc: "Draw or Type official cursive E-Sign",
-        icon: "fa-pen-nib",
+        desc: "Draw or type clean PNG/JPG digital signatures",
+        icon: PenTool,
         route: "/signature-maker",
-        badge: "Draw / Type",
-        featured: false,
         keywords: ["signature", "sign", "draw", "e-sign", "hasthakshar", "digital sign"],
       },
       {
         id: "jpg-to-webp",
-        title: "JPG to WEBP",
-        desc: "Convert images to lightweight modern WEBP",
-        icon: "fa-file-export",
+        title: "JPG to WebP Converter",
+        desc: "Bulk convert images to lightweight modern WebP",
+        icon: RefreshCw,
         route: "/jpg-to-webp",
-        featured: false,
         keywords: ["webp", "jpg to webp", "convert", "compress webp"],
       },
       {
         id: "image-to-svg",
         title: "Image to Vector (SVG)",
-        desc: "Trace PNG, JPG & WEBP into scalable SVG vector paths",
-        icon: "fa-bezier-curve",
+        desc: "Trace PNG & JPG into scalable vector SVG paths",
+        icon: Spline,
         route: "/image-to-svg",
-        badge: "Vectorize",
-        featured: true,
-        keywords: ["svg", "vector", "png to svg", "vectorizer", "trace", "image to svg", "convert vector", "bitmap to svg"],
+        tag: "New",
+        keywords: ["svg", "vector", "png to svg", "vectorizer", "trace", "image to svg"],
       },
     ],
   },
 ];
 
-const SEARCH_SUGGESTIONS = [
-  { label: "Railway Reservation Slip", query: "railway" },
-  { label: "Sarkari Bio-Data", query: "biodata" },
-  { label: "Aadhaar Password", query: "aadhaar" },
-  { label: "SSC Photo 20-50KB", query: "ssc" },
-  { label: "Merge Front & Back", query: "merge" },
-  { label: "Compress Image", query: "compress" },
-];
-
-const getColorClasses = (color) => {
-  const maps = {
-    blue: "from-blue-50/50 to-blue-100/50 dark:from-blue-900/20 dark:to-blue-800/20 text-blue-600 dark:text-blue-400 border-blue-200/60 dark:border-blue-800/60 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-[0_10px_25px_rgba(37,99,235,0.12)]",
-    amber: "from-amber-50/50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/20 text-amber-600 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/60 hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-[0_10px_25px_rgba(245,158,11,0.12)]",
-    emerald: "from-emerald-50/50 to-emerald-100/50 dark:from-emerald-900/20 dark:to-emerald-800/20 text-emerald-600 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/60 hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-[0_10px_25px_rgba(16,185,129,0.12)]",
-    indigo: "from-indigo-50/50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/20 text-indigo-600 dark:text-indigo-400 border-indigo-200/60 dark:border-indigo-800/60 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-[0_10px_25px_rgba(79,70,229,0.12)]",
-  };
-  return maps[color] || maps.blue;
-};
-
-const getIconBg = (color) => {
-  const maps = {
-    blue: "bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400",
-    amber: "bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400",
-    emerald: "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400",
-    indigo: "bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400",
-  };
-  return maps[color] || maps.blue;
-};
+function ToolCard({ tool }) {
+  const Icon = tool.icon;
+  return (
+    <Link
+      href={tool.route}
+      className="group flex flex-col justify-between bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 hover:border-blue-500 dark:hover:border-blue-500 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-500/5"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-2 mb-4">
+          <div className="h-10 w-10 rounded-xl bg-gray-100 dark:bg-zinc-800/80 text-gray-700 dark:text-zinc-200 group-hover:bg-blue-50 group-hover:text-blue-600 dark:group-hover:bg-blue-950/60 dark:group-hover:text-blue-400 flex items-center justify-center transition-colors">
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="flex items-center gap-1.5">
+            {tool.tag && (
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-900/60">
+                {tool.tag}
+              </span>
+            )}
+            <ArrowUpRight
+              className="h-4 w-4 text-gray-300 dark:text-zinc-700 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+        <h3 className="text-sm sm:text-base font-bold text-gray-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-1">
+          {tool.title}
+        </h3>
+        <p className="text-xs text-gray-500 dark:text-zinc-400 leading-relaxed">
+          {tool.desc}
+        </p>
+      </div>
+    </Link>
+  );
+}
 
 export default function HomeToolExplorer() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -296,7 +300,6 @@ export default function HomeToolExplorer() {
       cat.tools.map((tool) => ({
         ...tool,
         categoryTitle: cat.title,
-        categoryColor: cat.color,
         categoryId: cat.id,
       }))
     );
@@ -314,360 +317,177 @@ export default function HomeToolExplorer() {
     );
   }, [searchQuery, allTools]);
 
-  const featuredTools = useMemo(() => allTools.filter((t) => t.featured), [allTools]);
-
-  const getActiveTabClass = (tabId) => {
-    if (activeCategory !== tabId) {
-      return "bg-white dark:bg-[#121217] text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-800 hover:border-gray-400 dark:hover:border-gray-700 hover:text-gray-900 dark:hover:text-white";
-    }
-    const activeStyles = {
-      all: "bg-gray-900 text-white dark:bg-white dark:text-gray-900 border-gray-900 dark:border-white shadow-md",
-      govt: "bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/20",
-      "id-utils": "bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20",
-      pdf: "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/20",
-      image: "bg-amber-600 text-white border-amber-600 shadow-md shadow-amber-500/20",
-    };
-    return activeStyles[tabId] || activeStyles.all;
-  };
+  const visibleCategories =
+    activeCategory === "all"
+      ? CATEGORIES
+      : CATEGORIES.filter((c) => c.id === activeCategory);
 
   return (
     <>
-      {/* Interactive Live Search Bar */}
-      <div className="max-w-2xl mx-auto px-4 mb-10">
+      {/* Live Search + Compact Quick Actions */}
+      <div className="max-w-3xl mx-auto px-4 mb-10">
         <div className="relative group">
-          <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-gray-400 dark:text-gray-500 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition">
-            <i className="fa-solid fa-magnifying-glass text-lg"></i>
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 dark:text-zinc-500 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 transition-colors">
+            <Search className="h-5 w-5" aria-hidden="true" />
           </div>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white dark:bg-[#0d0d12] border-2 border-gray-200 dark:border-gray-800 focus:border-blue-500 dark:focus:border-blue-500 rounded-2xl py-4 sm:py-5 pl-13 pr-12 text-base sm:text-lg font-medium text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 outline-none transition shadow-sm focus:shadow-[0_8px_30px_rgba(37,99,235,0.12)]"
-            placeholder="Search tools... (e.g. 'Aadhaar', 'Bio-Data', 'SSC Photo', 'Compress')"
+            aria-label="Search PDF, image, and exam tools"
+            className="w-full bg-white dark:bg-[#111116] border border-gray-300 dark:border-zinc-700 focus:border-blue-500 dark:focus:border-blue-500 rounded-2xl py-3.5 sm:py-4 pl-12 pr-12 text-sm sm:text-base font-medium text-gray-900 dark:text-zinc-100 placeholder-gray-400 dark:placeholder-zinc-500 outline-none transition shadow-xs"
+            placeholder="Search tools... (e.g. Aadhaar, SSC Photo, PDF to JPG, Compress)"
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition"
-              title="Clear search"
+              aria-label="Clear search query"
+              className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-700 dark:hover:text-zinc-200 transition cursor-pointer"
             >
-              <i className="fa-solid fa-circle-xmark text-lg"></i>
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
-          <span className="text-gray-400 font-medium">Quick find:</span>
-          {SEARCH_SUGGESTIONS.map((item, i) => (
-            <button
-              key={i}
-              onClick={() => setSearchQuery(item.query)}
-              className="px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-gray-800/70 hover:bg-blue-50 dark:hover:bg-blue-900/40 hover:text-blue-600 dark:hover:text-blue-400 text-gray-600 dark:text-gray-400 border border-gray-200/60 dark:border-gray-700/60 transition"
-            >
-              {item.label}
-            </button>
-          ))}
+        {/* Clean 6-Tile Quick Actions (zero duplication below as loud cards) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
+          {QUICK_ACTIONS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.route}
+                href={item.route}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-semibold text-gray-700 dark:text-zinc-300 transition"
+              >
+                <Icon className="h-3.5 w-3.5 text-gray-400 dark:text-zinc-500" aria-hidden="true" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
-      {/* Category Pills Bar */}
+      {/* Category Filter Tabs */}
       {!filteredSearchTools && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-          <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar py-2 gap-2 sm:gap-3">
+          <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar py-1 gap-2">
             <button
+              type="button"
               onClick={() => setActiveCategory("all")}
-              className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all duration-200 ${getActiveTabClass("all")}`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border whitespace-nowrap transition cursor-pointer ${
+                activeCategory === "all"
+                  ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                  : "bg-white dark:bg-[#111116] text-gray-600 dark:text-zinc-400 border-gray-200 dark:border-zinc-800 hover:border-gray-400 dark:hover:border-zinc-600 hover:text-gray-900 dark:hover:text-white"
+              }`}
             >
-              <i className="fa-solid fa-grip"></i>
-              <span>All Tools</span>
-              <span className="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 font-semibold">
-                {allTools.length}
-              </span>
+              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+              <span>All Tools ({allTools.length})</span>
             </button>
 
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all duration-200 ${getActiveTabClass(cat.id)}`}
-              >
-                <i className={`fa-solid ${cat.icon}`}></i>
-                <span>{cat.shortTitle || cat.title}</span>
-                <span className="ml-1 text-[11px] px-1.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 font-semibold">
-                  {cat.tools.length}
-                </span>
-              </button>
-            ))}
+            {CATEGORIES.map((cat) => {
+              const Icon = cat.icon;
+              const active = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border whitespace-nowrap transition cursor-pointer ${
+                    active
+                      ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                      : "bg-white dark:bg-[#111116] text-gray-600 dark:text-zinc-400 border-gray-200 dark:border-zinc-800 hover:border-gray-400 dark:hover:border-zinc-600 hover:text-gray-900 dark:hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{cat.shortTitle}</span>
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
 
-      {/* Main Tools Container */}
+      {/* Main Single-Pass Tools Grid (Each tool appears once) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        {filteredSearchTools && (
-          <div className="mb-16">
-            <div className="flex items-center justify-between mb-6 border-b border-gray-200 dark:border-gray-800 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                  <i className="fa-solid fa-magnifying-glass"></i>
-                </div>
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                    Search Results ({filteredSearchTools.length})
-                  </h2>
-                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                    Matching &quot;{searchQuery}&quot;
-                  </p>
-                </div>
-              </div>
+        {filteredSearchTools ? (
+          <div>
+            <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-200 dark:border-zinc-800">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+                Search Results ({filteredSearchTools.length})
+              </h2>
               <button
+                type="button"
                 onClick={() => setSearchQuery("")}
-                className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
               >
-                Clear Search
+                Clear search
               </button>
             </div>
 
             {filteredSearchTools.length === 0 ? (
-              <div className="text-center py-16 bg-white dark:bg-[#0d0d12] border border-gray-200 dark:border-gray-800 rounded-3xl p-8">
-                <div className="h-16 w-16 mx-auto rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-400 text-2xl mb-4">
-                  <i className="fa-solid fa-file-circle-question"></i>
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                  No matching tools found
+              <div className="text-center py-14 bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl px-6">
+                <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1.5">
+                  No tools found for &ldquo;{searchQuery}&rdquo;
                 </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-6">
-                  We couldn&apos;t find any tool matching &quot;{searchQuery}&quot;. Try searching for &quot;Aadhaar&quot;, &quot;Bio-Data&quot;, &quot;SSC&quot;, or &quot;Compress&quot;.
+                <p className="text-sm text-gray-500 dark:text-zinc-400 mb-5">
+                  Try searching for Aadhaar, SSC Photo, PDF to JPG, Compress, or Railway Slip.
                 </p>
                 <button
+                  type="button"
                   onClick={() => setSearchQuery("")}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition"
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
                 >
-                  View All Tools
+                  Show all tools
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {filteredSearchTools.map((tool) => (
-                  <Link
-                    key={tool.id}
-                    href={tool.route}
-                    className={`group block w-full bg-white dark:bg-[#0d0d12] border-2 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 ${getColorClasses(tool.categoryColor)}`}
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`h-12 w-12 rounded-xl flex items-center justify-center text-xl transition-colors duration-300 ${getIconBg(tool.categoryColor)}`}>
-                        <i className={`fa-solid ${tool.icon}`}></i>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        {tool.badge && (
-                          <span className="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                            {tool.badge}
-                          </span>
-                        )}
-                        <div className="text-gray-300 dark:text-gray-700 group-hover:text-current transition-colors">
-                          <i className="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
-                        </div>
-                      </div>
-                    </div>
-                    <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-current transition-colors">
-                      {tool.title}
-                    </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 font-medium line-clamp-2">
-                      {tool.desc}
-                    </p>
-                    <div className="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800/60 flex items-center justify-between text-[11px] text-gray-400">
-                      <span>{tool.categoryTitle}</span>
-                      <span className="text-blue-600 dark:text-blue-400 font-semibold group-hover:underline">
-                        Open Tool &rarr;
-                      </span>
-                    </div>
-                  </Link>
+                  <ToolCard key={tool.id} tool={tool} />
                 ))}
               </div>
             )}
           </div>
-        )}
-
-        {!filteredSearchTools && activeCategory === "all" && (
-          <div className="space-y-12 sm:space-y-16">
-            <div className="bg-gradient-to-br from-amber-500/5 via-blue-500/5 to-purple-500/5 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
-                    <i className="fa-solid fa-bolt text-amber-500"></i>
-                    <span>Top Indian Aspirant Utilities</span>
-                  </div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white">
-                    Most Popular Quick Access
-                  </h2>
-                </div>
-                <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  Instant processing &bull; 0 Wait time
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {featuredTools.map((tool) => (
-                  <Link
-                    key={tool.id}
-                    href={tool.route}
-                    className={`group relative block bg-white dark:bg-[#0d0d12] border-2 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg ${getColorClasses(tool.categoryColor)}`}
-                  >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`h-12 w-12 rounded-xl flex items-center justify-center text-xl ${getIconBg(tool.categoryColor)}`}>
-                        <i className={`fa-solid ${tool.icon}`}></i>
-                      </div>
-                      <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                        {tool.badge || "Featured"}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1.5 group-hover:text-current transition-colors">
-                      {tool.title}
-                    </h3>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                      {tool.desc}
-                    </p>
-                    <div className="mt-4 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400">
-                      <span>Launch</span>
-                      <i className="fa-solid fa-arrow-right -rotate-45 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {CATEGORIES.map((cat) => (
-              <div key={cat.id} className="relative">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-gray-200 dark:border-gray-800 pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className={`h-10 w-10 rounded-xl flex items-center justify-center text-lg ${getIconBg(cat.color)}`}>
-                      <i className={`fa-solid ${cat.icon}`}></i>
-                    </div>
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                        {cat.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                        {cat.description}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setActiveCategory(cat.id)}
-                    className="self-start sm:self-auto text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
-                  >
-                    <span>View only {cat.shortTitle}</span>
-                    <i className="fa-solid fa-arrow-right text-xs"></i>
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-                  {cat.tools.map((tool) => (
-                    <Link
-                      key={tool.id}
-                      href={tool.route}
-                      className={`group block w-full bg-white dark:bg-[#0d0d12] border-2 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 ${getColorClasses(cat.color)}`}
-                    >
-                      <div className="flex items-start justify-between mb-4">
-                        <div className={`h-11 w-11 rounded-xl flex items-center justify-center text-lg transition-colors duration-300 ${getIconBg(cat.color)}`}>
-                          <i className={`fa-solid ${tool.icon}`}></i>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          {tool.badge && (
-                            <span className="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-                              {tool.badge}
-                            </span>
-                          )}
-                          <div className="text-gray-300 dark:text-gray-700 group-hover:text-current transition-colors">
-                            <i className="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
-                          </div>
-                        </div>
-                      </div>
-                      <h3 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-current transition-colors">
-                        {tool.title}
-                      </h3>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                        {tool.desc}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {!filteredSearchTools && activeCategory !== "all" && (
-          <div>
-            {(() => {
-              const currentCat = CATEGORIES.find((c) => c.id === activeCategory);
-              if (!currentCat) return null;
+        ) : (
+          <div className="space-y-12">
+            {visibleCategories.map((cat) => {
+              const Icon = cat.icon;
               return (
-                <div>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-gray-50 dark:bg-[#0d0d12] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8">
-                    <div className="flex items-center gap-4">
-                      <div className={`h-14 w-14 rounded-2xl flex items-center justify-center text-2xl ${getIconBg(currentCat.color)}`}>
-                        <i className={`fa-solid ${currentCat.icon}`}></i>
-                      </div>
+                <section key={cat.id}>
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 pb-3 border-b border-gray-200 dark:border-zinc-800">
+                    <div className="flex items-center gap-3">
+                      <span className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </span>
                       <div>
-                        <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                          Category View &bull; {currentCat.tools.length} Tools
-                        </span>
-                        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mt-0.5">
-                          {currentCat.title}
+                        <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+                          {cat.title}
                         </h2>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 max-w-xl">
-                          {currentCat.description}
+                        <p className="text-xs text-gray-500 dark:text-zinc-400">
+                          {cat.description}
                         </p>
                       </div>
                     </div>
-                    <button
-                      onClick={() => setActiveCategory("all")}
-                      className="self-start sm:self-auto px-4 py-2 rounded-xl bg-white dark:bg-[#16161c] hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 transition"
-                    >
-                      <i className="fa-solid fa-arrow-left mr-1.5"></i>
-                      Show All Categories
-                    </button>
+                    {activeCategory !== "all" && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveCategory("all")}
+                        className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline self-start sm:self-end cursor-pointer"
+                      >
+                        Show all categories
+                      </button>
+                    )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-                    {currentCat.tools.map((tool) => (
-                      <Link
-                        key={tool.id}
-                        href={tool.route}
-                        className={`group block w-full bg-white dark:bg-[#0d0d12] border-2 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 ${getColorClasses(currentCat.color)}`}
-                      >
-                        <div className="flex items-start justify-between mb-5">
-                          <div className={`h-12 w-12 rounded-xl flex items-center justify-center text-xl transition-colors duration-300 ${getIconBg(currentCat.color)}`}>
-                            <i className={`fa-solid ${tool.icon}`}></i>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            {tool.badge && (
-                              <span className="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                                {tool.badge}
-                              </span>
-                            )}
-                            <div className="text-gray-300 dark:text-gray-700 group-hover:text-current transition-colors">
-                              <i className="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
-                            </div>
-                          </div>
-                        </div>
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1.5 group-hover:text-current transition-colors">
-                          {tool.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">
-                          {tool.desc}
-                        </p>
-                        <div className="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800/60 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
-                          <span>Use Tool</span>
-                          <i className="fa-solid fa-arrow-right -rotate-45"></i>
-                        </div>
-                      </Link>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    {cat.tools.map((tool) => (
+                      <ToolCard key={tool.id} tool={tool} />
                     ))}
                   </div>
-                </div>
+                </section>
               );
-            })()}
+            })}
           </div>
         )}
       </div>

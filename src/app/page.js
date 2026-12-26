@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShieldCheck, Zap, Ban, ArrowRight, HelpCircle } from "lucide-react";
 import HomeToolExplorer from "@/components/HomeToolExplorer";
 
 export const metadata = {
@@ -13,7 +14,7 @@ export const metadata = {
   openGraph: {
     title: "Convert PDF to JPG Online Free - PDF, Image & Exam Tools | DesiPDF",
     description:
-      "125+ free browser-based PDF, image, Aadhaar, PAN, and Indian government exam tools. Zero cloud uploads.",
+      "Free browser-based PDF, image, Aadhaar, PAN, and Indian government exam tools. Zero cloud uploads.",
     url: "https://www.convertpdftojpg.in",
     siteName: "DesiPDF",
     type: "website",
@@ -94,120 +95,149 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
-      {/* Background Mesh */}
-      <div className="absolute inset-0 -z-10 h-[60vh] w-full bg-transparent bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px]">
-        <div className="absolute top-0 left-1/2 -z-10 w-[800px] h-[400px] bg-gradient-to-r from-blue-100/50 via-indigo-50/50 to-purple-100/50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 rounded-full blur-3xl opacity-50 -translate-x-1/2"></div>
-      </div>
 
-      {/* Hero Section (Server-Rendered Instant HTML for LCP) */}
-      <section className="pt-20 pb-8 text-center px-4 relative">
-        <div className="max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold mb-6">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            100% Free &amp; Private &bull; Browser-Based Processing &bull; No Uploads to Cloud
+      {/* Focused Hero Section (Clean, Calm, Above-the-Fold) */}
+      <section className="pt-14 sm:pt-16 pb-6 text-center px-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 text-gray-700 dark:text-zinc-300 text-xs font-semibold mb-5">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <span>100% Private &bull; Processed Locally in Your Browser</span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-5 leading-tight">
-            Every PDF &amp; Image Tool, <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400">
-              Built Specially for India 🇮🇳
+          <h1 className="text-3xl sm:text-5xl md:text-[3.5rem] font-extrabold text-gray-900 dark:text-white tracking-tight mb-4 leading-[1.12]">
+            PDF, Image &amp; Exam Tools,{" "}
+            <span className="text-blue-600 dark:text-blue-400">
+              Built for India
             </span>
           </h1>
-          <p className="text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-medium leading-relaxed">
-            From unlocking Aadhaar cards and generating Sarkari bio-data to resizing SSC/UPSC exam photos to exact KB limits.
+          <p className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+            Convert PDF to JPG, resize SSC/UPSC/IBPS photos to exact KB limits, and unlock e-Aadhaar PDFs without uploading your files.
           </p>
         </div>
       </section>
 
-      {/* Interactive Search & Tool Grid Island */}
+      {/* Interactive Search, Quick Links & Single-Pass Tool Grid */}
       <HomeToolExplorer />
 
-      {/* Popular Sarkari Exam & Quick Tools Directory (Server-Rendered Internal Linking Hub) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="bg-gradient-to-br from-blue-50/70 to-indigo-50/50 dark:from-[#111116] dark:to-[#0c0c10] border border-blue-100 dark:border-gray-800 rounded-3xl p-6 sm:p-10 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      {/* Calm 3-Column Trust Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6">
+            <ShieldCheck className="h-6 w-6 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
+            <h2 className="text-base font-bold text-gray-900 dark:text-white mb-1">
+              Zero Server Uploads
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 leading-relaxed">
+              Your Aadhaar PDFs, signatures, and marksheets stay inside your browser memory from start to finish.
+            </p>
+          </div>
+          <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6">
+            <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
+            <h2 className="text-base font-bold text-gray-900 dark:text-white mb-1">
+              Instant Results
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 leading-relaxed">
+              No upload queues or waiting screens. Resize, compress, and convert documents in seconds even on mobile data.
+            </p>
+          </div>
+          <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6">
+            <Ban className="h-6 w-6 text-blue-600 dark:text-blue-400 mb-3" aria-hidden="true" />
+            <h2 className="text-base font-bold text-gray-900 dark:text-white mb-1">
+              Clean, Watermark-Free
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 leading-relaxed">
+              Every exported photo, PDF, bio-data, and railway slip is crisp, clean, and ready for official submission.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Exam & Form Presets (Neutral Surface SEO Directory) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-gray-100 dark:border-zinc-800">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-100/60 dark:bg-blue-900/40 px-3 py-1 rounded-full">
-                Popular Form Tools &amp; Guides
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mt-3">
-                Direct Application Tools for Indian Aspirants
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                Popular Exam &amp; Document Presets
               </h2>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                Instant size converters, signature crops, and document unblockers matching official notification specifications.
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 mt-1">
+                Direct links to common Indian recruitment, KYC, and Hindi utility guides.
               </p>
             </div>
             <Link
               href="/tools"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0 self-start sm:self-end"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition shrink-0 self-start sm:self-end"
             >
-              <span>Browse All 100+ Tools Directory</span>
-              <i className="fa-solid fa-arrow-right text-xs"></i>
+              <span>Browse All 100+ Tools</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
             {popularLinks.map((link, idx) => (
               <Link
                 key={idx}
                 href={link.url}
-                className="text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#16161a] hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 border border-gray-200/80 dark:border-gray-800 transition-all text-gray-700 dark:text-gray-300 truncate shadow-2xs hover:shadow-sm"
+                className="text-xs sm:text-sm font-medium px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-[#18181f] hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 border border-gray-200/70 dark:border-zinc-800 transition text-gray-700 dark:text-zinc-300 truncate"
               >
                 {link.label}
               </Link>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* SEO FAQ Section (Server-Rendered Static HTML) */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
+      {/* SEO FAQ Section */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white mb-2">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            Everything you need to know about our secure PDF &amp; image tools.
+          <p className="text-sm sm:text-base text-gray-600 dark:text-zinc-400">
+            Quick answers about privacy, exam sizes, and e-Aadhaar unlocking.
           </p>
         </div>
 
-        <div className="space-y-6">
-          <div className="bg-white dark:bg-[#09090b] border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-              <i className="fa-solid fa-shield-halved text-blue-500"></i> Is it safe to upload my Aadhaar or PAN card?
+        <div className="space-y-4">
+          <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-2 flex items-start gap-2.5">
+              <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Is it safe to upload my Aadhaar or PAN card?</span>
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Yes, absolutely. We engineered our tools to process your highly sensitive documents <strong>locally in your web browser</strong>. Your PDF files, Aadhaar passwords, and ID photos are <em>never</em> uploaded to our servers. They stay entirely on your device.
+            <p className="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed pl-7">
+              Yes, absolutely. We engineered our tools to process your sensitive documents <strong>locally in your web browser</strong>. Your PDF files, Aadhaar passwords, and ID photos are never uploaded to our servers.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#09090b] border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-              <i className="fa-solid fa-compress text-emerald-500"></i> How do I compress my photo for SSC and UPSC exams?
+          <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-2 flex items-start gap-2.5">
+              <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>How do I compress my photo for SSC and UPSC exams?</span>
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Government exam portals (like SSC, IBPS, and UPSC) have strict rules requiring photos and signatures to be between <strong>20KB to 50KB</strong>. Simply use our{" "}
-              <Link href="/ssc-photo-compressor" className="text-blue-600 hover:underline">
-                SSC Photo Resizer tool
-              </Link>
-              , upload your photo, and we will automatically crop it to 3.5cm x 4.5cm and compress it to the exact required file size.
+            <p className="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed pl-7">
+              Government exam portals (like SSC, IBPS, and UPSC) require photos between <strong>20KB and 50KB</strong>. Use our{" "}
+              <Link href="/ssc-photo-compressor" className="text-blue-600 dark:text-blue-400 hover:underline">
+                SSC Photo Resizer
+              </Link>{" "}
+              to crop to 3.5cm × 4.5cm and compress to the exact target size.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#09090b] border border-gray-200 dark:border-gray-800 rounded-2xl p-6">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-              <i className="fa-solid fa-unlock-keyhole text-indigo-500"></i> How do I remove the password from my e-Aadhaar?
+          <div className="bg-white dark:bg-[#111116] border border-gray-200 dark:border-zinc-800 rounded-2xl p-6">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mb-2 flex items-start gap-2.5">
+              <HelpCircle className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>How do I remove the password from my e-Aadhaar?</span>
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-              When you download your e-Aadhaar from the UIDAI portal, it is locked with a password (usually the first 4 letters of your name in capitals + your birth year). Use our{" "}
-              <Link href="/aadhaar-unlock" className="text-blue-600 hover:underline">
+            <p className="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed pl-7">
+              Downloaded e-Aadhaar PDFs use the first 4 letters of your name in CAPITALS plus your birth year. Use our{" "}
+              <Link href="/aadhaar-unlock" className="text-blue-600 dark:text-blue-400 hover:underline">
                 Aadhaar Unlocker
               </Link>{" "}
-              to securely enter the password once, and we will generate a permanently unlocked PDF that you can easily print or share with banks.
+              to decrypt and save a permanently unlocked PDF directly in your browser.
             </p>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }
