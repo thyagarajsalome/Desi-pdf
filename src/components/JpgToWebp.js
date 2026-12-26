@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useRef, useEffect } from "react";
 import JSZip from "jszip";
@@ -41,7 +42,7 @@ export default function JpgToWebp() {
     );
 
     if (validFiles.length === 0) {
-      alert("Please upload valid JPG or PNG images.");
+      toast.warning("Please upload valid JPG or PNG images.");
       return;
     }
 
@@ -214,7 +215,7 @@ export default function JpgToWebp() {
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     } catch (err) {
       console.error("ZIP creation failed", err);
-      alert("Failed to create ZIP file. Please download images individually.");
+      toast.warning("Failed to create ZIP file. Please download images individually.");
     } finally {
       setIsZipping(false);
     }
@@ -279,11 +280,11 @@ export default function JpgToWebp() {
                   {files.length === 1 ? "1 Image Selected" : `Bulk Conversion (${files.length} Images)`}
                 </h3>
                 {isPro ? (
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                  <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
                     <i className="fa-solid fa-crown text-emerald-500"></i> Pro Unlocked
                   </span>
                 ) : (
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
+                  <span className="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">
                     Free Plan
                   </span>
                 )}
@@ -421,20 +422,20 @@ export default function JpgToWebp() {
                   <div className="pt-2 border-t border-gray-200/60 dark:border-gray-800 flex items-center justify-between text-xs">
                     <div>
                       {item.status === "idle" && (
-                        <span className="text-[10px] font-bold text-gray-400 bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded">Ready</span>
+                        <span className="text-xs font-bold text-gray-400 bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded">Ready</span>
                       )}
                       {item.status === "converting" && (
-                        <span className="text-[10px] font-bold text-amber-600 bg-amber-100 dark:bg-amber-950/50 px-2 py-0.5 rounded flex items-center gap-1">
+                        <span className="text-xs font-bold text-amber-600 bg-amber-100 dark:bg-amber-950/50 px-2 py-0.5 rounded flex items-center gap-1">
                           <i className="fa-solid fa-spinner fa-spin"></i> Converting
                         </span>
                       )}
                       {item.status === "done" && (
-                        <span className="text-[10px] font-bold text-emerald-600 bg-emerald-100 dark:bg-emerald-950/50 px-2 py-0.5 rounded flex items-center gap-1">
+                        <span className="text-xs font-bold text-emerald-600 bg-emerald-100 dark:bg-emerald-950/50 px-2 py-0.5 rounded flex items-center gap-1">
                           <i className="fa-solid fa-check"></i> Converted
                         </span>
                       )}
                       {item.status === "error" && (
-                        <span className="text-[10px] font-bold text-red-600 bg-red-100 dark:bg-red-950/50 px-2 py-0.5 rounded">Error</span>
+                        <span className="text-xs font-bold text-red-600 bg-red-100 dark:bg-red-950/50 px-2 py-0.5 rounded">Error</span>
                       )}
                     </div>
 

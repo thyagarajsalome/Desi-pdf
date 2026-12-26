@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState } from "react";
 import Script from "next/script";
@@ -14,7 +15,7 @@ export default function PricingPage() {
 
   const handlePayment = async (planName, amount) => {
     if (!user) {
-      alert("Please login first to purchase a plan.");
+      toast.warning("Please login first to purchase a plan.");
       return;
     }
 
@@ -30,7 +31,7 @@ export default function PricingPage() {
       const order = await res.json();
       
       if (order.error) {
-        alert("Payment setup error: " + order.error);
+        toast.error("Payment setup error: " + order.error);
         setLoadingPlan(null);
         return;
       }
@@ -71,11 +72,13 @@ export default function PricingPage() {
               updated_at: new Date().toISOString()
             }, { onConflict: 'email' });
 
-            alert(`Payment Successful! Your account has been upgraded to Pro.`);
-            window.location.href = "/"; // redirect home
+            toast.success(`Payment Successful! Your account has been upgraded to Pro.`);
+            setTimeout(() => {
+              window.location.href = "/";
+            }, 1200);
           } catch (err) {
             console.error("Error upgrading account:", err);
-            alert(`Payment succeeded (ID: ${response.razorpay_payment_id}) but we couldn't update your account. Please contact support.`);
+            toast.warning(`Payment succeeded (ID: ${response.razorpay_payment_id}) but we couldn't update your account. Please contact support.`);
           }
         },
         prefill: {
@@ -87,13 +90,13 @@ export default function PricingPage() {
 
       const rzp1 = new window.Razorpay(options);
       rzp1.on('payment.failed', function (response){
-        alert("Payment Failed: " + response.error.description);
+        toast.error("Payment Failed: " + response.error.description);
       });
       
       rzp1.open();
     } catch (error) {
       console.error(error);
-      alert("Something went wrong initializing payment.");
+      toast.error("Something went wrong initializing payment.");
     }
     setLoadingPlan(null);
   };

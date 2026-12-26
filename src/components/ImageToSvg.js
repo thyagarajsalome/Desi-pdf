@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
@@ -69,7 +70,7 @@ export default function ImageToSvg() {
   const handleFile = (file) => {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      alert("Please upload an image file (PNG, JPG, JPEG, WEBP).");
+      toast.warning("Please upload an image file (PNG, JPG, JPEG, WEBP).");
       return;
     }
 
@@ -244,7 +245,7 @@ export default function ImageToSvg() {
               Drag &amp; Drop your image here, or browse from computer
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Supports PNG, JPG, JPEG, and WEBP • You can also press <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-[10px] font-mono">Ctrl+V</kbd> to paste from clipboard
+              Supports PNG, JPG, JPEG, and WEBP • You can also press <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs font-mono">Ctrl+V</kbd> to paste from clipboard
             </p>
           </div>
           <div className="flex gap-2 pt-2">
@@ -271,7 +272,7 @@ export default function ImageToSvg() {
                 <span className="font-extrabold text-sm text-gray-900 dark:text-white truncate max-w-[220px]">
                   {imageName}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
                   {imageInfo.width}×{imageInfo.height}px • {imageInfo.sizeKb} KB
                 </span>
               </div>
@@ -312,7 +313,7 @@ export default function ImageToSvg() {
               {activeView === "compare" && (
                 <div className="grid grid-cols-2 gap-4 w-full h-full">
                   <div className="flex flex-col items-center justify-center p-4 bg-white/60 dark:bg-black/40 rounded-xl border border-gray-200/60 dark:border-gray-800/80">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
                       Original Raster (Pixelated on Zoom)
                     </span>
                     <div className="w-full h-56 flex items-center justify-center overflow-hidden">
@@ -325,7 +326,7 @@ export default function ImageToSvg() {
                   </div>
 
                   <div className="flex flex-col items-center justify-center p-4 bg-white/60 dark:bg-black/40 rounded-xl border border-gray-200/60 dark:border-gray-800/80">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
                       Infinite Scalable Vector (SVG)
                     </span>
                     <div className="w-full h-56 flex items-center justify-center overflow-hidden [&>svg]:w-full [&>svg]:h-full [&>svg]:object-contain">
@@ -442,7 +443,7 @@ export default function ImageToSvg() {
                     onChange={(e) => setThreshold(parseInt(e.target.value, 10))}
                     className="w-full accent-gray-900 dark:accent-white cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-gray-400 mt-1">
+                  <div className="flex justify-between text-xs text-gray-400 mt-1">
                     <button onClick={() => setThreshold(80)} className="hover:underline">Fine (80)</button>
                     <button onClick={() => setThreshold(128)} className="font-bold hover:underline">Standard (128)</button>
                     <button onClick={() => setThreshold(175)} className="hover:underline">Bold (175)</button>

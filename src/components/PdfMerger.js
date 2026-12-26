@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState, useEffect } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -36,7 +37,7 @@ export default function PdfMerger() {
     const validFiles = Array.from(selectedFiles).filter(f => f.type === "application/pdf" || f.name.endsWith(".pdf"));
     
     if (validFiles.length !== selectedFiles.length) {
-      alert("Some files were ignored. Please upload only PDF files.");
+      toast.warning("Some files were ignored. Please upload only PDF files.");
     }
 
     setFiles(prev => [...prev, ...validFiles]);
@@ -61,7 +62,7 @@ export default function PdfMerger() {
 
   const handleMerge = async () => {
     if (files.length < 2) {
-      alert("Please upload at least 2 PDF files to merge.");
+      toast.warning("Please upload at least 2 PDF files to merge.");
       return;
     }
 
@@ -97,7 +98,7 @@ export default function PdfMerger() {
       });
     } catch (error) {
       console.error(error);
-      alert("Error merging PDFs. One of the files might be encrypted or corrupted.");
+      toast.error("Error merging PDFs. One of the files might be encrypted or corrupted.");
     } finally {
       setIsMerging(false);
     }

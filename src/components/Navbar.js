@@ -79,8 +79,9 @@ export default function Navbar() {
 
                 <button 
                   onClick={handleLogout}
-                  className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                  className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition"
                   title="Log Out"
+                  aria-label="Log Out"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -99,6 +100,8 @@ export default function Navbar() {
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
             >
               <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'} text-lg`}></i>
             </button>
@@ -112,7 +115,7 @@ export default function Navbar() {
         <div className="lg:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#09090b] px-4 py-5 shadow-lg absolute w-full left-0">
           
           <div className="space-y-1 mb-4">
-            <p className="text-[10px] font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest px-3 mb-2">Tools</p>
+            <p className="text-xs font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest px-3 mb-2">Tools</p>
             <Link onClick={() => setMobileMenuOpen(false)} href="/" className="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-900">All Tools</Link>
             <Link onClick={() => setMobileMenuOpen(false)} href="/tools" className="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-900">100+ Tools Directory</Link>
             <Link onClick={() => setMobileMenuOpen(false)} href="/image-to-pdf" className="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900">Image to PDF</Link>

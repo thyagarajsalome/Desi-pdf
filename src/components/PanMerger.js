@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState } from "react";
 import { jsPDF } from "jspdf";
@@ -12,7 +13,7 @@ export default function PanMerger() {
 
   const handleImageUpload = (file, side) => {
     if (!file || !file.type.startsWith("image/")) {
-      alert("Please upload a valid image file (JPG or PNG).");
+      toast.warning("Please upload a valid image file (JPG or PNG).");
       return;
     }
     const url = URL.createObjectURL(file);
@@ -81,7 +82,7 @@ export default function PanMerger() {
 
     } catch (error) {
       console.error(error);
-      alert("Error generating PDF. Please try different images.");
+      toast.warning("Error generating PDF. Please try different images.");
     } finally {
       setIsProcessing(false);
     }

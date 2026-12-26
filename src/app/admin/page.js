@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -94,7 +95,7 @@ export default function AdminDashboard() {
       setUsers(users.map(u => u.id === userId ? { ...u, plan: newPlan } : u));
     } catch (error) {
       console.error("Error updating user plan:", error);
-      alert("Failed to update user plan.");
+      toast.error("Failed to update user plan.");
     }
   };
 

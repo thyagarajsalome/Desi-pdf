@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useEffect } from "react";
 
@@ -17,7 +18,7 @@ export default function AgeCalculator() {
 
   const handleCalculate = () => {
     if (!dob || !asOfDate) {
-      alert("Please select both dates.");
+      toast.warning("Please select both dates.");
       return;
     }
 
@@ -25,7 +26,7 @@ export default function AgeCalculator() {
     const d2 = new Date(asOfDate);
 
     if (d1 > d2) {
-      alert("Date of birth cannot be after the 'Calculate As Of' date.");
+      toast.warning("Date of birth cannot be after the 'Calculate As Of' date.");
       return;
     }
 

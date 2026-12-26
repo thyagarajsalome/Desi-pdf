@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState, useRef, useEffect } from "react";
 import { Loader2 } from "lucide-react";
@@ -23,7 +24,7 @@ export default function ThumbOptimizer() {
   const handleFile = (selectedFile) => {
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith("image/")) {
-      alert("Please upload a valid image file (JPG, PNG).");
+      toast.warning("Please upload a valid image file (JPG, PNG).");
       return;
     }
     setFile(selectedFile);

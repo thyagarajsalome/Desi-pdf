@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState, useRef, useEffect } from "react";
 import { PDFDocument } from "pdf-lib";
@@ -39,7 +40,7 @@ export default function PdfSplitter() {
 
   const handleFile = async (selectedFile) => {
     if (!selectedFile || selectedFile.type !== "application/pdf") {
-      alert("Please upload a valid PDF file.");
+      toast.warning("Please upload a valid PDF file.");
       return;
     }
     setFile(selectedFile);
@@ -86,7 +87,7 @@ export default function PdfSplitter() {
       setPages(newPages);
     } catch (error) {
       console.error(error);
-      alert("Error reading PDF.");
+      toast.error("Error reading PDF.");
       setFile(null);
     } finally {
       setIsProcessing(false);
@@ -104,7 +105,7 @@ export default function PdfSplitter() {
   const handleExtract = async () => {
     const selectedPages = pages.filter(p => p.selected);
     if (selectedPages.length === 0) {
-      alert("Please select at least one page to extract.");
+      toast.warning("Please select at least one page to extract.");
       return;
     }
     
@@ -130,7 +131,7 @@ export default function PdfSplitter() {
       setResultUrl(URL.createObjectURL(blob));
     } catch (error) {
       console.error(error);
-      alert("Failed to extract pages.");
+      toast.error("Failed to extract pages.");
     } finally {
       setIsProcessing(false);
     }

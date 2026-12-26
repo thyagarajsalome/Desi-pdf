@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 
 export default function SscPhotoResizer() {
@@ -8,8 +8,19 @@ export default function SscPhotoResizer() {
   const [mode, setMode] = useState("ssc_photo"); // ssc_photo, ssc_sign, ibps_sign
   const [isProcessing, setIsProcessing] = useState(false);
   const [result, setResult] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [errorMsg, setErrorMsg] = useState("");
   const canvasRef = useRef(null);
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
 
   const formatBytes = (bytes) => {
     if (bytes === 0) return "0 Bytes";
@@ -193,13 +204,20 @@ export default function SscPhotoResizer() {
           ) : (
             <div className="flex items-center justify-between bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-xl">
               <div className="flex items-center gap-4 truncate">
-                <img src={URL.createObjectURL(file)} alt="preview" className="w-12 h-12 object-cover rounded-lg border border-gray-200" />
+                <img src={previewUrl || undefined} alt="Uploaded preview" className="w-12 h-12 object-cover rounded-lg border border-gray-200" />
                 <div className="truncate">
                   <div className="font-bold text-gray-900 dark:text-gray-100 truncate text-sm">{file.name}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">{formatBytes(file.size)}</div>
                 </div>
               </div>
-              <button className="text-gray-400 hover:text-red-500 p-2 ml-2" onClick={() => { setFile(null); setResult(null); }}><i className="fa-solid fa-xmark"></i></button>
+              <button
+                type="button"
+                aria-label="Remove uploaded photo"
+                className="text-gray-400 hover:text-red-500 p-2 ml-2 cursor-pointer"
+                onClick={() => { setFile(null); setResult(null); }}
+              >
+                <i className="fa-solid fa-xmark"></i>
+              </button>
             </div>
           )}
 

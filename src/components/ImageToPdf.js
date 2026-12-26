@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useRef, useEffect } from 'react';
 import { jsPDF } from 'jspdf';
@@ -44,7 +45,7 @@ export default function ImageToPdf() {
 
   const processFiles = (files) => {
     if (images.length + files.length > 5 && !isPro) {
-      alert("Free users can only convert up to 5 images at a time. Please upgrade to Pro on the Pricing page for unlimited uploads!");
+      toast.warning("Free users can only convert up to 5 images at a time. Please upgrade to Pro on the Pricing page for unlimited uploads!");
       // only take the first 5 - current
       const allowedCount = Math.max(0, 5 - images.length);
       files = files.slice(0, allowedCount);

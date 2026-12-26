@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState, useRef, useEffect } from "react";
 import { jsPDF } from "jspdf";
@@ -42,7 +43,7 @@ export default function PdfCompressor() {
   const handleFile = (selectedFile) => {
     if (!selectedFile) return;
     if (selectedFile.type !== "application/pdf" && !selectedFile.name.endsWith(".pdf")) {
-      alert("Invalid file format. Please upload a PDF file.");
+      toast.warning("Invalid file format. Please upload a PDF file.");
       return;
     }
     
@@ -158,7 +159,7 @@ export default function PdfCompressor() {
 
       } catch (error) {
         console.error(error);
-        alert("Error compressing PDF.");
+        toast.error("Error compressing PDF.");
       } finally {
         setIsCompressing(false);
       }
@@ -225,7 +226,7 @@ export default function PdfCompressor() {
               className={`border-2 rounded-xl p-4 cursor-pointer transition relative ${level === 'recommended' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 shadow-sm' : 'border-gray-200 dark:border-gray-800 hover:border-emerald-300'}`}
               onClick={() => setLevel('recommended')}
             >
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Recommended</div>
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full uppercase">Recommended</div>
               <h4 className={`font-bold mb-1 ${level === 'recommended' ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-900 dark:text-white'}`}>Good Compression</h4>
               <p className="text-xs text-gray-500 dark:text-gray-400">Perfect balance of quality and file size.</p>
             </div>

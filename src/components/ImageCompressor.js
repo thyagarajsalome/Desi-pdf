@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useRef, useEffect } from 'react';
 import JSZip from 'jszip';
@@ -267,7 +268,7 @@ export default function ImageCompressor() {
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     } catch (err) {
       console.error('ZIP failed', err);
-      alert('Failed to generate ZIP. Please download images individually.');
+      toast.warning('Failed to generate ZIP. Please download images individually.');
     } finally {
       setIsZipping(false);
     }
@@ -529,20 +530,20 @@ export default function ImageCompressor() {
                     <div className="pt-2 border-t border-gray-200/60 dark:border-gray-800 flex items-center justify-between text-xs">
                       <div>
                         {item.status === 'idle' && (
-                          <span className="text-[10px] font-bold text-gray-400 bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded">Ready</span>
+                          <span className="text-xs font-bold text-gray-400 bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded">Ready</span>
                         )}
                         {item.status === 'compressing' && (
-                          <span className="text-[10px] font-bold text-emerald-600 bg-emerald-100 dark:bg-emerald-950/50 px-2 py-0.5 rounded flex items-center gap-1">
+                          <span className="text-xs font-bold text-emerald-600 bg-emerald-100 dark:bg-emerald-950/50 px-2 py-0.5 rounded flex items-center gap-1">
                             <i className="fa-solid fa-spinner fa-spin"></i> Compressing
                           </span>
                         )}
                         {item.status === 'done' && (
-                          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/50 px-2 py-0.5 rounded flex items-center gap-1">
+                          <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/50 px-2 py-0.5 rounded flex items-center gap-1">
                             <i className="fa-solid fa-check"></i> Ready ({formatBytes(item.compressedSize)})
                           </span>
                         )}
                         {item.status === 'error' && (
-                          <span className="text-[10px] font-bold text-red-600 bg-red-100 dark:bg-red-950/50 px-2 py-0.5 rounded">Error</span>
+                          <span className="text-xs font-bold text-red-600 bg-red-100 dark:bg-red-950/50 px-2 py-0.5 rounded">Error</span>
                         )}
                       </div>
 

@@ -3,11 +3,60 @@
 /* Enable class-based dark mode for Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Custom hide scrollbar for a cleaner look in previews */
-.hide-scrollbar::-webkit-scrollbar {
+/* Design system semantic tokens */
+:root {
+  --surface-page: #f9fafb;
+  --surface-card: #ffffff;
+  --surface-subtle: #f3f4f6;
+  --border-subtle: #e5e7eb;
+  --accent-brand: #2563eb;
+  --accent-brand-hover: #1d4ed8;
+}
+
+.dark {
+  --surface-page: #09090b;
+  --surface-card: #111116;
+  --surface-subtle: #18181f;
+  --border-subtle: #27272a;
+  --accent-brand: #3b82f6;
+  --accent-brand-hover: #2563eb;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global keyboard accessibility focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* Toast entrance animation (zero runtime library) */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.2s ease-out both;
+}
+
+/* Custom hide scrollbar for horizontal filter bars and previews */
+.hide-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   display: none;
 }
-.hide-scrollbar {
+.hide-scrollbar,
+.no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }

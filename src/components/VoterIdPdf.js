@@ -1,15 +1,27 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { jsPDF } from "jspdf";
 import { Loader2 } from "lucide-react";
 
 export default function VoterIdPdf() {
   const [file, setFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState(null);
   const [result, setResult] = useState(null);
   
   const canvasRef = useRef(null);
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
 
   const formatBytes = (bytes) => {
     if (bytes === 0) return "0 Bytes";
@@ -21,7 +33,7 @@ export default function VoterIdPdf() {
   const handleFile = (selectedFile) => {
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith("image/")) {
-      alert("Please upload a valid image file (JPG, PNG).");
+      toast.warning("Please upload a valid image file (JPG, PNG).");
       return;
     }
     setFile(selectedFile);
@@ -122,7 +134,7 @@ export default function VoterIdPdf() {
 
     } catch (error) {
       console.error(error);
-      alert("Failed to create PDF. Please try a different image.");
+      toast.warning("Failed to create PDF. Please try a different image.");
     } finally {
       setIsProcessing(false);
     }
@@ -148,13 +160,20 @@ export default function VoterIdPdf() {
         <div className="animate-in fade-in zoom-in duration-300">
           <div className="flex items-center justify-between bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-4 rounded-xl mb-8">
             <div className="flex items-center gap-4">
-              <img src={URL.createObjectURL(file)} className="w-16 h-16 object-cover rounded-lg border border-gray-300" alt="Preview" />
+              <img src={previewUrl || undefined} className="w-16 h-16 object-cover rounded-lg border border-gray-300" alt="Uploaded ID preview" />
               <div>
                 <div className="font-bold text-gray-900 dark:text-gray-100 text-lg">{file.name}</div>
                 <div className="text-sm text-gray-500">{formatBytes(file.size)}</div>
               </div>
             </div>
-            <button className="text-gray-400 hover:text-red-500 p-2" onClick={() => setFile(null)}><i className="fa-solid fa-xmark text-2xl"></i></button>
+            <button
+              type="button"
+              aria-label="Remove uploaded ID image"
+              className="text-gray-400 hover:text-red-500 p-2 cursor-pointer"
+              onClick={() => setFile(null)}
+            >
+              <i className="fa-solid fa-xmark text-2xl"></i>
+            </button>
           </div>
 
           <button 

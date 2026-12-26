@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useEffect, useRef } from "react";
 import jsPDF from "jspdf";
@@ -63,7 +64,7 @@ export default function BiodataMaker() {
     const file = e.target.files[0];
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
-        alert("Image size should be less than 5MB");
+        toast.warning("Image size should be less than 5MB");
         return;
       }
       const reader = new FileReader();
@@ -106,7 +107,7 @@ export default function BiodataMaker() {
   // Generate Clean Light-Colored 1-Page A4 PDF
   const generatePDF = () => {
     if (!fullName) {
-      alert("Please enter Candidate Full Name");
+      toast.warning("Please enter Candidate Full Name");
       return;
     }
 
@@ -403,7 +404,7 @@ export default function BiodataMaker() {
       doc.save(`${sanitizedName || "Candidate"}_BioData.pdf`);
     } catch (err) {
       console.error("PDF generation error:", err);
-      alert("Error generating PDF. Please check your inputs.");
+      toast.warning("Error generating PDF. Please check your inputs.");
     } finally {
       setIsGenerating(false);
     }
@@ -496,8 +497,8 @@ export default function BiodataMaker() {
                   ) : (
                     <label className="w-28 h-36 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:border-blue-500 bg-white dark:bg-[#09090b] transition">
                       <i className="fa-solid fa-camera text-gray-400 text-xl mb-1"></i>
-                      <span className="text-[10px] font-bold text-gray-600 dark:text-gray-300">Upload Photo</span>
-                      <span className="text-[9px] text-gray-400">(Optional)</span>
+                      <span className="text-xs font-bold text-gray-600 dark:text-gray-300">Upload Photo</span>
+                      <span className="text-xs text-gray-400">(Optional)</span>
                       <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
                     </label>
                   )}
@@ -852,7 +853,7 @@ export default function BiodataMaker() {
             {/* The Live A4 Paper Mockup with Light Colors */}
             <div 
               id="printable-biodata"
-              className="w-full bg-white text-gray-900 border-2 border-gray-200 shadow-xl rounded-2xl p-5 text-[10px] leading-relaxed transition-all select-none overflow-hidden"
+              className="w-full bg-white text-gray-900 border-2 border-gray-200 shadow-xl rounded-2xl p-5 text-xs leading-relaxed transition-all select-none overflow-hidden"
               style={{ minHeight: "600px" }}
             >
               {/* Outer Decorative Double Border */}
@@ -876,7 +877,7 @@ export default function BiodataMaker() {
                       <h3 className="font-black text-xs text-slate-900 truncate uppercase">
                         {fullName || "CANDIDATE FULL NAME"}
                       </h3>
-                      <p className="text-[9px] text-slate-600 truncate">
+                      <p className="text-xs text-slate-600 truncate">
                         {phone && `Mob: ${phone}`} {email && ` | Email: ${email}`}
                       </p>
                       {address && (

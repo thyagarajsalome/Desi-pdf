@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import { useState, useRef, useEffect } from "react";
 import JSZip from "jszip";
@@ -43,7 +44,7 @@ export default function PdfConverter({ defaultFormat = "image/jpeg" }) {
   const handleFile = (selectedFile) => {
     if (!selectedFile) return;
     if (selectedFile.type !== "application/pdf" && !selectedFile.name.endsWith(".pdf")) {
-      alert("Invalid file format. Please upload a PDF file.");
+      toast.warning("Invalid file format. Please upload a PDF file.");
       return;
     }
     setFile(selectedFile);
@@ -98,7 +99,7 @@ export default function PdfConverter({ defaultFormat = "image/jpeg" }) {
         setProgress({ percent: 100, text: "Conversion complete!" });
       } catch (error) {
         console.error(error);
-        alert("Error converting PDF.");
+        toast.error("Error converting PDF.");
       } finally {
         setIsConverting(false);
       }

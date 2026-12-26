@@ -1,4 +1,5 @@
 "use client";
+import { toast } from "@/context/ToastContext";
 
 import React, { useState, useRef, useEffect } from "react";
 import { jsPDF } from "jspdf";
@@ -60,7 +61,7 @@ export default function RailwayFormMaker() {
 
   const addPassenger = () => {
     if (passengers.length >= 6) {
-      alert("Indian Railways allows a maximum of 6 passengers per reservation form.");
+      toast.warning("Indian Railways allows a maximum of 6 passengers per reservation form.");
       return;
     }
     setPassengers(prev => [
@@ -71,7 +72,7 @@ export default function RailwayFormMaker() {
 
   const removePassenger = (index) => {
     if (passengers.length <= 1) {
-      alert("At least one passenger is required.");
+      toast.warning("At least one passenger is required.");
       return;
     }
     setPassengers(prev => prev.filter((_, i) => i !== index));
@@ -379,7 +380,7 @@ export default function RailwayFormMaker() {
       doc.save(`Indian_Railways_${formType === "reservation" ? "Reservation" : "Cancellation"}_Slip_${journey.trainNo}.pdf`);
     } catch (err) {
       console.error(err);
-      alert("Failed to generate PDF. Please check form entries.");
+      toast.warning("Failed to generate PDF. Please check form entries.");
     } finally {
       setIsGenerating(false);
     }

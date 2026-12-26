@@ -201,7 +201,7 @@ export default async function ToolsDirectoryPage() {
                         <span className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">
                           {p.h1_title}
                         </span>
-                        <span className="text-[10px] text-gray-400 group-hover:text-blue-500 shrink-0">
+                        <span className="text-xs text-gray-400 group-hover:text-blue-500 shrink-0">
                           Open &rarr;
                         </span>
                       </Link>
