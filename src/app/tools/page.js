@@ -5,13 +5,14 @@ import {
   TOOL_CATEGORY_META,
   STANDALONE_TOOLS,
 } from "@/lib/toolCatalog";
+import { REDIRECTED_SLUGS } from "@/lib/seoRedirects.mjs";
 
 export const revalidate = 86400;
 
 export const metadata = {
   title: "All PDF, Image & Sarkari Exam Tools Directory",
   description:
-    "Browse 125+ free browser-based PDF, image, Aadhaar, PAN, passport photo, signature, and Sarkari exam form tools for SSC, UPSC, IBPS, NEET, and Railway portals.",
+    "Browse 100+ free browser-based PDF, image, Aadhaar, PAN, passport photo, signature, and Sarkari exam form tools for SSC, UPSC, IBPS, NEET, and Railway portals.",
   alternates: {
     canonical: "https://www.convertpdftojpg.in/tools",
   },
@@ -41,7 +42,7 @@ export default async function ToolsDirectoryPage() {
     .select("slug, h1_title, hero_subtitle, tool_target")
     .order("id", { ascending: true });
 
-  const pages = seoPages || [];
+  const pages = (seoPages || []).filter((p) => !REDIRECTED_SLUGS.has(p.slug));
 
   const collectionSchema = {
     "@context": "https://schema.org",

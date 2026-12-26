@@ -252,7 +252,7 @@ export const TOOL_SEO_CONTENT = {
       { label: "Compress PDF Online", href: "/compress" },
       { label: "PDF to JPG Converter", href: "/pdf-to-jpg" },
       { label: "Aadhaar / PAN Merger", href: "/id-card-merger" },
-      { label: "Mobile Se PDF Kaise Banaye", href: "/tool/mobile-se-pdf-kaise-banaye" },
+      { label: "मोबाइल से फोटो PDF बनाएं", href: "/tool/mobile-se-photo-ko-pdf-kaise-banaye" },
     ],
   },
   "image-compressor": {

@@ -170,7 +170,7 @@ export default function ToolSeoSection({ toolKey }) {
             href="/tools"
             className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
           >
-            Browse All 125+ Tools &rarr;
+            Browse All 100+ Tools &rarr;
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

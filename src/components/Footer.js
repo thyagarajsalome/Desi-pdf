@@ -41,7 +41,7 @@ export default function Footer() {
               <li><Link href="/passport-maker" className="hover:text-amber-600 transition">Passport Photo Maker</Link></li>
               <li><Link href="/image-to-svg" className="hover:text-amber-600 font-semibold transition">Image to Vector (SVG)</Link></li>
               <li><Link href="/age-calculator" className="hover:text-amber-600 transition">Age Calculator</Link></li>
-              <li><Link href="/tools" className="hover:text-blue-600 font-semibold transition">All 125+ Tools Directory</Link></li>
+              <li><Link href="/tools" className="hover:text-blue-600 font-semibold transition">All 100+ Tools Directory</Link></li>
             </ul>
           </div>
 
@@ -51,11 +51,11 @@ export default function Footer() {
               <li><Link href="/railway-reservation-form" className="hover:text-emerald-600 font-semibold transition">Railway Reservation Slip</Link></li>
               <li><Link href="/biodata-maker" className="hover:text-emerald-600 font-semibold transition">Sarkari Bio-Data Maker</Link></li>
               <li><Link href="/id-card-merger" className="hover:text-emerald-600 transition">Aadhaar/PAN Merger</Link></li>
-              <li><Link href="/tool/ssc-cgl-photo-signature-resize-online" className="hover:text-emerald-600 transition">SSC CGL Photo &amp; Sign</Link></li>
+              <li><Link href="/tool/ssc-cgl-photo-compressor" className="hover:text-emerald-600 transition">SSC CGL Photo &amp; Sign</Link></li>
               <li><Link href="/tool/upsc-image-resizer-online" className="hover:text-emerald-600 transition">UPSC Image Resizer</Link></li>
               <li><Link href="/tool/neet-ug-postcard-size-photo-generator" className="hover:text-emerald-600 transition">NEET Postcard Photo</Link></li>
               <li><Link href="/tool/rrb-ntpc-photo-and-signature-resizer" className="hover:text-emerald-600 transition">Railway RRB Resizer</Link></li>
-              <li><Link href="/tool/eaadhaar-pdf-password-remover-online" className="hover:text-emerald-600 transition">e-Aadhaar Unlocker</Link></li>
+              <li><Link href="/tool/remove-eaadhaar-password-online" className="hover:text-emerald-600 transition">e-Aadhaar Unlocker</Link></li>
               <li><Link href="/tool/photo-ka-size-20kb-kaise-kare-hindi" className="hover:text-emerald-600 transition">फोटो साइज 20KB करें</Link></li>
             </ul>
           </div>

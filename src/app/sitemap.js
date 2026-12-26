@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabaseClient";
+import { REDIRECTED_SLUGS } from "@/lib/seoRedirects.mjs";
 
 const STATIC_LAST_MOD = new Date("2026-12-26T00:00:00.000Z");
 
@@ -78,12 +79,14 @@ export default async function sitemap() {
     .from("seo_pages")
     .select("slug, created_at");
 
-  const dynamicMap = (seoPages || []).map((page) => ({
-    url: `${baseUrl}/tool/${page.slug}`,
-    lastModified: page.created_at ? new Date(page.created_at) : STATIC_LAST_MOD,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const dynamicMap = (seoPages || [])
+    .filter((page) => !REDIRECTED_SLUGS.has(page.slug))
+    .map((page) => ({
+      url: `${baseUrl}/tool/${page.slug}`,
+      lastModified: page.created_at ? new Date(page.created_at) : STATIC_LAST_MOD,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }));
 
   return [...staticMap, ...dynamicMap];
 }

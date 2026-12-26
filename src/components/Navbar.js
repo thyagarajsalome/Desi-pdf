@@ -114,7 +114,7 @@ export default function Navbar() {
           <div className="space-y-1 mb-4">
             <p className="text-[10px] font-bold text-gray-400 dark:text-gray-600 uppercase tracking-widest px-3 mb-2">Tools</p>
             <Link onClick={() => setMobileMenuOpen(false)} href="/" className="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-900">All Tools</Link>
-            <Link onClick={() => setMobileMenuOpen(false)} href="/tools" className="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-900">125+ Tools Directory</Link>
+            <Link onClick={() => setMobileMenuOpen(false)} href="/tools" className="block px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-900">100+ Tools Directory</Link>
             <Link onClick={() => setMobileMenuOpen(false)} href="/image-to-pdf" className="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900">Image to PDF</Link>
             <Link onClick={() => setMobileMenuOpen(false)} href="/image-compressor" className="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900">Compress Image</Link>
             <Link onClick={() => setMobileMenuOpen(false)} href="/image-resizer" className="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900">Resize Image</Link>

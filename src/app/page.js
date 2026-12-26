@@ -31,10 +31,10 @@ export default function Home() {
     { label: "विवाह बायोडाटा फॉर्मेट", url: "/tool/shaadi-ke-liye-biodata-format-in-hindi-pdf" },
     { label: "Bulk JPG to WEBP", url: "/tool/bulk-jpg-to-webp-converter-online" },
     { label: "फोटो WEBP में बदलें", url: "/tool/photo-ko-webp-me-kaise-badle-hindi" },
-    { label: "SSC CGL Photo & Sign", url: "/tool/ssc-cgl-photo-signature-resize-online" },
-    { label: "SSC CHSL Photo Resizer", url: "/tool/ssc-chsl-photo-and-signature-resizer" },
+    { label: "SSC CGL Photo & Sign", url: "/tool/ssc-cgl-photo-compressor" },
+    { label: "SSC CHSL Photo Resizer", url: "/tool/ssc-chsl-photo-resizer" },
     { label: "SSC GD Constable Size", url: "/tool/ssc-gd-constable-photo-size-resizer" },
-    { label: "SSC MTS Photo 20-50KB", url: "/tool/ssc-mts-photo-resizer-online" },
+    { label: "SSC MTS Photo 20-50KB", url: "/tool/ssc-mts-photo-signature-upload" },
     { label: "RRB NTPC Photo 320x240", url: "/tool/rrb-ntpc-photo-and-signature-resizer" },
     { label: "RRB ALP Document Tool", url: "/tool/rrb-alp-technician-photo-resizer" },
     { label: "IBPS PO/Clerk Resizer", url: "/tool/ibps-po-clerk-photo-signature-resizer" },
@@ -42,10 +42,10 @@ export default function Home() {
     { label: "UP Police Photo Format", url: "/tool/up-police-constable-photo-signature-resizer" },
     { label: "UPSC NDA/CDS 350x350", url: "/tool/nda-cds-upsc-photo-resizer" },
     { label: "CTET Photo Resizer 2026", url: "/tool/ctet-photo-and-signature-resizer" },
-    { label: "JEE Main NTA Format", url: "/tool/jee-main-photo-and-signature-resizer" },
+    { label: "JEE Main NTA Format", url: "/tool/jee-main-photo-signature-resizer" },
     { label: "Aadhaar Front & Back PDF", url: "/tool/aadhaar-card-front-and-back-pdf-maker" },
-    { label: "PAN Card Dono Side PDF", url: "/tool/pan-card-dono-side-ek-page-par-print" },
-    { label: "e-Aadhaar Password Remover", url: "/tool/eaadhaar-pdf-password-remover-online" },
+    { label: "PAN Card Dono Side PDF", url: "/tool/pan-card-front-back-merger" },
+    { label: "e-Aadhaar Password Remover", url: "/tool/remove-eaadhaar-password-online" },
     { label: "Bank Statement Unlocker", url: "/tool/sbi-hdfc-bank-statement-password-unlocker" },
     { label: "Photo Par Name & Date", url: "/tool/photo-par-name-aur-date-kaise-likhe" },
     { label: "SSC CGL Photo with Date", url: "/tool/ssc-chsl-cgl-photo-with-date-maker" },
@@ -141,7 +141,7 @@ export default function Home() {
               href="/tools"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0 self-start sm:self-end"
             >
-              <span>Browse All 125+ Tools Directory</span>
+              <span>Browse All 100+ Tools Directory</span>
               <i className="fa-solid fa-arrow-right text-xs"></i>
             </Link>
           </div>

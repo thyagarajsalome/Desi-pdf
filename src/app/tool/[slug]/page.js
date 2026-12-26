@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { TOOL_CATEGORY_META, STANDALONE_TOOLS } from "@/lib/toolCatalog";
+import { REDIRECTED_SLUGS } from "@/lib/seoRedirects.mjs";
 
 const ToolLoadingFallback = () => (
   <div className="bg-white dark:bg-[#09090b] border border-gray-200 dark:border-gray-800 rounded-3xl p-12 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -39,7 +40,9 @@ export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const { data: pages } = await supabase.from("seo_pages").select("slug");
-  return pages?.map((page) => ({ slug: page.slug })) || [];
+  return (pages || [])
+    .filter((page) => !REDIRECTED_SLUGS.has(page.slug))
+    .map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -137,7 +140,7 @@ export default async function PseoToolPage({ params }) {
   }
 
   // Select 6 sibling pSEO tools dynamically (same tool_target first, then same categoryId)
-  const others = allSeoPages || [];
+  const others = (allSeoPages || []).filter((p) => !REDIRECTED_SLUGS.has(p.slug));
   const sameTarget = others.filter((p) => p.tool_target === pageData.tool_target);
   const sameCategory = others.filter((p) => {
     if (p.tool_target === pageData.tool_target) return false;
@@ -442,7 +445,7 @@ export default async function PseoToolPage({ params }) {
                 href="/tools"
                 className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline shrink-0"
               >
-                View All 125+ Tools &rarr;
+                View All 100+ Tools &rarr;
               </Link>
             </div>
 
